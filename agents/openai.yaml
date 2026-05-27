@@ -1,0 +1,65 @@
+interface:
+  display_name: "AI Cross-Platform Skills"
+  short_description: "Two powerful skills for cross-platform desktop app porting (macOS→Linux+Windows) and universal reverse engineering (Android/Linux/macOS/Windows)."
+  default_prompt: "I need help with cross-platform app conversion or reverse engineering. Which skill should I use?"
+
+skills:
+  dmg-app-porter:
+    description: "Convert macOS DMG/App bundles into Linux and Windows desktop applications"
+    triggers:
+      - "convert dmg to windows"
+      - "port mac app to linux"
+      - "dmg to exe"
+      - "asar patching"
+      - "electron windows conversion"
+      - "nsis installer from mac app"
+      - "rust launcher windows"
+    phases:
+      - name: "DMG Extraction"
+        tools: ["7z", "hfsutils", "dmg2img"]
+      - name: "App Analysis"
+        tools: ["plistlib", "asar"]
+      - name: "ASAR Patching"
+        tools: ["npx asar", "node"]
+      - name: "Platform Mapping"
+        reference: "references/platform-equivalents.md"
+      - name: "Windows Launcher"
+        tools: ["rustc", "cargo-zigbuild"]
+      - name: "Linux Launcher"
+        tools: ["bash", "flock"]
+      - name: "NSIS Installer"
+        tools: ["makensis"]
+      - name: "AppImage/dpkg"
+        tools: ["appimagetool", "dpkg-deb"]
+      - name: "Testing"
+        tools: ["file", "sha256sum", "wine"]
+
+  universal-reverse-engineer:
+    description: "Universal reverse engineering for Android, Linux, macOS, and Windows binaries"
+    triggers:
+      - "reverse engineer"
+      - "decompile"
+      - "disassemble"
+      - "malware analysis"
+      - "binary analysis"
+      - "anti-debug bypass"
+      - "unpack"
+      - "deobfuscate"
+      - "CTF"
+    phases:
+      - name: "Platform Detection"
+        magic_bytes: ["7F454C46", "4D5A", "CEFABE", "FEEDFACE", "6465780A", "504B0304", "0061736D"]
+      - name: "Triage"
+        tools: ["file", "checksec", "strings", "entropy"]
+      - name: "Static Analysis"
+        tools: ["Ghidra", "radare2", "JADX", "ILSpy"]
+      - name: "Dynamic Analysis"
+        tools: ["GDB", "LLDB", "x64dbg", "Frida"]
+      - name: "Anti-RE Bypass"
+        reference: "references/anti-re-bypass.md"
+      - name: "Deobfuscation"
+        tools: ["D-810", "Z3", "de4dot", "Frida"]
+      - name: "Vulnerability Assessment"
+        tools: ["angr", "AFL++", "checksec"]
+      - name: "Report Generation"
+        output: "structured markdown report with IOCs"
